@@ -1,0 +1,75 @@
+# 2:1 Multiplexer (MUX) using Verilog
+
+## Overview
+
+A 2:1 Multiplexer (MUX) is a combinational logic circuit that selects one of two input signals and forwards it to a single output based on the value of the select line.
+
+## Logic Equation
+
+Y = S'·I0 + S·I1
+
+Where:
+- I0 = Input 0
+- I1 = Input 1
+- S = Select Line
+- Y = Output
+
+## Project Files
+
+```
+mux2to1.v
+mux2to1_tb.v
+README.md
+output.png
+waveform.vcd
+```
+
+## Truth Table
+
+| I0 | I1 | S | Y |
+|----|----|---|---|
+|0|0|0|0|
+|0|1|0|0|
+|0|1|1|1|
+|1|0|0|1|
+|1|0|1|0|
+|1|1|0|1|
+|1|1|1|1|
+
+## Simulation Output
+
+```
+I0 I1 S | Y
+-----------
+0  0  0 | 0
+0  1  0 | 0
+0  1  1 | 1
+1  0  0 | 1
+1  0  1 | 0
+1  1  0 | 1
+1  1  1 | 1
+```
+
+## Software Used
+
+- Xilinx Vivado
+- ModelSim
+- Icarus Verilog
+- GTKWave
+
+## How to Run
+
+1. Compile the Verilog files:
+   ```
+   iverilog -o mux_sim mux2to1.v mux2to1_tb.v
+   ```
+2. Run the simulation:
+   ```
+   vvp mux_sim
+   ```
+3. View the waveform:
+   ```
+   gtkwave waveform.vcd
+   ```
+
+
